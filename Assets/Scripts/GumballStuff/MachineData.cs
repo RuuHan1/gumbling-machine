@@ -1,0 +1,28 @@
+using UnityEngine;
+
+public enum MachineRule
+{
+    None,
+    DoubleNegativeEffect,
+    NoEating
+}
+
+[CreateAssetMenu(fileName = "NewMachine", menuName = "GumballGambler/Machine Data")]
+public class MachineData : ScriptableObject
+{
+    [SerializeField] private string _machineName;
+    [SerializeField] private string _ruleDescription;
+    [SerializeField] private int _targetScore = 1000;
+    [SerializeField] private int _spinCost = 100;
+    [SerializeField] private int _clearReward = 250;
+    [SerializeField] private int _failedEatCoinPenalty = 50;
+    [SerializeField] private MachineRule _rule = MachineRule.None;
+
+    public string MachineName => _machineName;
+    public string RuleDescription => _ruleDescription;
+    public int TargetScore => _targetScore;
+    public int SpinCost => _spinCost;
+    public int ClearReward => _clearReward;
+    public int FailedEatCoinPenalty => _failedEatCoinPenalty;
+    public MachineRule Rule => _rule;
+}
