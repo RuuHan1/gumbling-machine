@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -107,6 +108,8 @@ public class GameManager : MonoBehaviour
 
     public bool TryEatGum(int handIndex)
     {
+        if (handIndex < 0 || handIndex >= _currentHand.Count || _currentHand[handIndex] == null)
+            return false;
         if (_state != GameState.GumSelection || _hasEatenThisSpin)
             return false;
 
@@ -121,12 +124,12 @@ public class GameManager : MonoBehaviour
 
         if (!gum.IsNegative)
         {
-            _currentHand.RemoveAt(handIndex);
+            _currentHand[handIndex] = null;
 
             int maxAllowed = Mathf.Max(0, CurrentMachine.SpinCost - 1);
             int minCoins = Mathf.Min(gum.EatMinCoins, maxAllowed);
             int maxCoins = Mathf.Min(gum.EatMaxCoins, maxAllowed);
-            int reward = Random.Range(minCoins, maxCoins + 1);
+            int reward = UnityEngine.Random.Range(minCoins, maxCoins + 1);
 
             _wallet += reward;
             GameEvents.RaiseWalletChanged(_wallet);
@@ -138,11 +141,11 @@ public class GameManager : MonoBehaviour
         float safetyChance = CurrentBadGumSafetyChance;
         _badGumsEatenThisStage++;
 
-        bool isSafe = safetyChance >= 1f || (safetyChance > 0f && Random.value < safetyChance);
+        bool isSafe = safetyChance >= 1f || (safetyChance > 0f && UnityEngine.Random.value < safetyChance);
 
         if (isSafe)
         {
-            _currentHand.RemoveAt(handIndex);
+            _currentHand[handIndex] = null;
             GameEvents.RaiseGumEaten(gum, true, 0);
             GameEvents.RaiseHandUpdated(_currentHand);
         }
@@ -210,7 +213,8 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < _currentHand.Count; i++)
         {
             GumData gum = _currentHand[i];
-
+            if (gum == null)
+                continue;
             if (gum.Operation == GumOperation.Add)
             {
                 float val = gum.Value;
@@ -241,7 +245,7 @@ public class GameManager : MonoBehaviour
             if (_activeMachinePool.Count == 0)
                 RefillActiveMachinePool();
 
-            int randomIndex = Random.Range(0, _activeMachinePool.Count);
+            int randomIndex = UnityEngine.Random.Range(0, _activeMachinePool.Count);
             _currentHand.Add(_activeMachinePool[randomIndex]);
             _activeMachinePool.RemoveAt(randomIndex);
         }
@@ -258,5 +262,34 @@ public class GameManager : MonoBehaviour
     {
         _state = newState;
         GameEvents.RaiseStateChanged(newState);
+    }
+    public void SpendCoins(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        _wallet = Mathf.Max(0, _wallet - amount);
+        GameEvents.RaiseWalletChanged(_wallet);
+    }
+
+    public void AddGumToMasterPool(GumData gum)
+    {
+        if (gum == null)
+            return;
+
+        _masterPool.Add(gum);
+        GameEvents.RaiseMasterPoolChanged(_masterPool);
+    }
+
+    public bool TryRemoveGumFromMasterPool(GumData gum, int minPoolSize)
+    {
+        if (gum == null || _masterPool.Count <= minPoolSize)
+            return false;
+
+        if (!_masterPool.Remove(gum))
+            return false;
+
+        GameEvents.RaiseMasterPoolChanged(_masterPool);
+        return true;
     }
 }

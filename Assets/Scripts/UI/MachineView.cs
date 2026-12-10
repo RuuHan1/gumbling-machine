@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MachineView : MonoBehaviour
@@ -23,7 +24,7 @@ public class MachineView : MonoBehaviour
     private Vector3 _initialPosition;
     private Coroutine _fillCoroutine;
     private Coroutine _animCoroutine;
-
+    private Coroutine _spawnRoutine;
     private void Awake()
     {
         _initialScale = _machineRoot.localScale;
@@ -53,12 +54,9 @@ public class MachineView : MonoBehaviour
 
     private void HandleMachineFilled(IReadOnlyList<GumData> pool)
     {
-        ClearBalls();
-
-        if (_fillCoroutine != null)
-            StopCoroutine(_fillCoroutine);
-
-        _fillCoroutine = StartCoroutine(FillBallsRoutine(pool));
+        if (_spawnRoutine != null)
+            StopCoroutine(_spawnRoutine);
+        _spawnRoutine = StartCoroutine(FillBallsRoutine(pool));
     }
 
     private void HandleStateChanged(GameState state)
@@ -78,6 +76,7 @@ public class MachineView : MonoBehaviour
 
     private IEnumerator FillBallsRoutine(IReadOnlyList<GumData> pool)
     {
+        ClearBalls();
         if (_ballPrefab == null || pool.Count == 0)
             yield break;
 
@@ -85,15 +84,16 @@ public class MachineView : MonoBehaviour
 
         for (int i = 0; i < pool.Count; i++)
         {
-            Vector3 offset = new Vector3(Random.Range(-_spawnHorizontalSpread, _spawnHorizontalSpread), 0f, 0f);
-            GameObject ball = Instantiate(_ballPrefab, _ballSpawnPoint.position + offset, Quaternion.identity, _machineRoot);
+            Vector3 offset = new Vector3(Random.Range(-0.18f, 0.18f), 0f, 0f);
+            GameObject ball = Instantiate(_ballPrefab, _ballSpawnPoint.position + offset, Quaternion.identity, transform);
 
             if (ball.TryGetComponent(out SpriteRenderer sr))
-                sr.color = pool[i].IsNegative ? _badBallColor : _goodBallColor;
+                sr.color = pool[i].GumColor;
 
             _activeBalls.Add(ball);
-            yield return new WaitForSeconds(delay);
+            yield return new WaitForSeconds(0.035f);
         }
+        _spawnRoutine = null;
     }
 
     private void RemoveVisualBalls(int count)

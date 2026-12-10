@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52e267a097bd9224992e15f8829f9e37, type: 3}
+  m_Name: Cherry
+  m_EditorClassIdentifier: 
+  _gumName: Cherry
+  _sprite: {fileID: 0}
+  _operation: 1
+  _value: 2
+  _isNegative: 0
+  _rarity: 1
+  _eatMinCoins: 15
+  _eatMaxCoins: 40
+  _gumColor: {r: 1, g: 0.2, b: 0.4, a: 1}
+  _iconSprite: {fileID: 0}
+  _shopPrice: 120
+  _shopWeight: 6

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35d18cbd993abe64aa927ac06e1973de, type: 3}
+  m_Name: ShopCatalog
+  m_EditorClassIdentifier: 
+  _items:
+  - {fileID: 11400000, guid: bb32a2eb81a47e6439b0cb90be2e911a, type: 2}
+  - {fileID: 11400000, guid: 0f4534d6af45e7f45ba7af6ec529335b, type: 2}
+  - {fileID: 11400000, guid: 0dff4488f1e287d4da929f14b80f3561, type: 2}
+  - {fileID: 11400000, guid: 00b50f41b6bbabf48afe559392d89b9e, type: 2}
+  - {fileID: 11400000, guid: 6146e3c4a8585274aa7efc9adccc5329, type: 2}
+  - {fileID: 11400000, guid: 84e80c72084208b4eb87166e568ef339, type: 2}
+  - {fileID: 11400000, guid: 1d1cf3328eba3cb45ac5a6efbd9ccb0b, type: 2}
+  - {fileID: 11400000, guid: f1c228adc221c3c4a800919f15d04f6a, type: 2}

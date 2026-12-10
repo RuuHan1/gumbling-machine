@@ -17,7 +17,8 @@ public class MachineData : ScriptableObject
     [SerializeField] private int _clearReward = 250;
     [SerializeField] private int _failedEatCoinPenalty = 50;
     [SerializeField] private MachineRule _rule = MachineRule.None;
-
+    [SerializeField] private Sprite _machineSprite;
+    public Sprite MachineSprite => _machineSprite;
     public string MachineName => _machineName;
     public string RuleDescription => _ruleDescription;
     public int TargetScore => _targetScore;
@@ -25,4 +26,16 @@ public class MachineData : ScriptableObject
     public int ClearReward => _clearReward;
     public int FailedEatCoinPenalty => _failedEatCoinPenalty;
     public MachineRule Rule => _rule;
+    public string GetDisplayRule()
+    {
+        if (!string.IsNullOrEmpty(_ruleDescription))
+            return _ruleDescription;
+
+        return _rule switch
+        {
+            MachineRule.DoubleNegativeEffect => "Bad Gums 2x",
+            MachineRule.NoEating => "No Eating",
+            _ => "Standard"
+        };
+    }
 }

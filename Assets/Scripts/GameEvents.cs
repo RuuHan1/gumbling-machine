@@ -24,6 +24,8 @@ public static class GameEvents
     public static event Action OnMachineCleared;
     public static event Action<string, string, Vector2> OnTooltipShown;
     public static event Action OnTooltipHidden;
+    public static event Action<RoomView> OnRoomViewChanged;
+    public static event Action<IReadOnlyList<GumData>> OnMasterPoolChanged;
     public static void RaiseStateChanged(GameState state) => OnStateChanged?.Invoke(state);
     public static void RaiseWalletChanged(int wallet) => OnWalletChanged?.Invoke(wallet);
     public static void RaiseScoreChanged(int current, int target) => OnScoreChanged?.Invoke(current, target);
@@ -35,4 +37,12 @@ public static class GameEvents
     public static void RaiseMachineCleared() => OnMachineCleared?.Invoke();
     public static void RaiseTooltipShown(string title, string body, Vector2 screenPosition) => OnTooltipShown?.Invoke(title, body, screenPosition);
     public static void RaiseTooltipHidden() => OnTooltipHidden?.Invoke();
+    public static void RaiseRoomViewChanged(RoomView view) => OnRoomViewChanged?.Invoke(view);
+    public static void RaiseMasterPoolChanged(IReadOnlyList<GumData> pool) => OnMasterPoolChanged?.Invoke(pool);
+    public enum RoomView
+    {
+        Shop = 0,
+        Machine = 1,
+        UpcomingMachines = 2
+    }
 }

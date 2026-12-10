@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c55f2c3986912f24d9472ad5e3a4c8eb, type: 3}
+  m_Name: Iron Jaw
+  m_EditorClassIdentifier: 
+  _machineName: Iron Jaw
+  _ruleDescription: You can not eat the gums
+  _targetScore: 3200
+  _spinCost: 120
+  _clearReward: 600
+  _failedEatCoinPenalty: 100
+  _rule: 2
+  _machineSprite: {fileID: -3379492403191271098, guid: 4b11d9e678c495c4f94cdc6c820fb23f, type: 3}

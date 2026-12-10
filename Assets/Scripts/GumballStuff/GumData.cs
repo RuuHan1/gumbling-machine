@@ -26,7 +26,14 @@ public class GumData : ScriptableObject
     [Header("Good Gum Eat Reward")]
     [SerializeField] private int _eatMinCoins = 10;
     [SerializeField] private int _eatMaxCoins = 30;
+    [Header("Visuals")]
+    [SerializeField] private Color _gumColor = Color.white;
+    [Tooltip("Bos birakilirsa varsayilan beyaz top sprite'i GumColor ile boyanir.")]
+    [SerializeField] private Sprite _iconSprite;
 
+    [Header("Shop (Weight 0 = Markette Cikmaz)")]
+    [Min(0)][SerializeField] private int _shopPrice = 60;
+    [Min(0)][SerializeField] private int _shopWeight = 0;
     public string GumName => _gumName;
     public Sprite Sprite => _sprite;
     public GumOperation Operation => _operation;
@@ -35,7 +42,10 @@ public class GumData : ScriptableObject
     public GumRarity Rarity => _rarity;
     public int EatMinCoins => _eatMinCoins;
     public int EatMaxCoins => _eatMaxCoins;
-
+    public Color GumColor => _gumColor;
+    public Sprite IconSprite => _iconSprite;
+    public int ShopPrice => _shopPrice;
+    public int ShopWeight => _shopWeight;
     public string GetEffectLabel()
     {
         if (_operation == GumOperation.Add)
