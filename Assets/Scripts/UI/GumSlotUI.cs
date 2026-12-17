@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -21,7 +22,7 @@ public class GumSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     private bool _isHovered;
     private Vector2 _lastPointerPosition;
     private bool _hasGum;
-
+    private Coroutine _popCoroutine;
     private void OnEnable()
     {
         _button.onClick.AddListener(HandleClick);
@@ -36,6 +37,12 @@ public class GumSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             _isHovered = false;
             GameEvents.RaiseTooltipHidden();
         }
+        if (_popCoroutine != null)
+        {
+            StopCoroutine(_popCoroutine);
+            _popCoroutine = null;
+        }
+        transform.localScale = Vector3.one;
     }
 
     public void Bind(int index, GumData gum, bool canEat, float badGumSafetyChance, int spinCost, Action<int> onClick)
@@ -88,13 +95,22 @@ public class GumSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             _button.interactable = false;
 
         if (_iconImage != null)
-            _iconImage.enabled = false;
+        {
+            _iconImage.color = Color.clear; // Alpha = 0, Image enabled kalir
+            //_iconImage.raycastTarget = false;
+        }
 
         if (_emblemText != null)
         {
             _emblemText.text = string.Empty;
             _emblemText.enabled = false;
         }
+        if (_popCoroutine != null)
+        {
+            StopCoroutine(_popCoroutine);
+            _popCoroutine = null;
+        }
+        transform.localScale = Vector3.one;
     }
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -145,5 +161,41 @@ public class GumSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         }
 
         _tooltipBody = $"Rarity: {gum.Rarity}\n{eatLine}";
+    }
+    public void PlayRevealPop(float duration = 0.14f, float peakScale = 1.2f)
+    {
+        if (!gameObject.activeInHierarchy)
+            return;
+
+        if (_popCoroutine != null)
+            StopCoroutine(_popCoroutine);
+
+        _popCoroutine = StartCoroutine(RevealPopRoutine(duration, peakScale));
+    }
+
+    private IEnumerator RevealPopRoutine(float duration, float peakScale)
+    {
+        float half = duration * 0.5f;
+        float elapsed = 0f;
+
+        while (elapsed < half)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / half);
+            transform.localScale = Vector3.Lerp(Vector3.zero, Vector3.one * peakScale, t);
+            yield return null;
+        }
+
+        elapsed = 0f;
+        while (elapsed < half)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / half);
+            transform.localScale = Vector3.Lerp(Vector3.one * peakScale, Vector3.one, t);
+            yield return null;
+        }
+
+        transform.localScale = Vector3.one;
+        _popCoroutine = null;
     }
 }

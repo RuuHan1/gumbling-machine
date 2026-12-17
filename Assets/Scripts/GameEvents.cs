@@ -8,6 +8,7 @@ public enum GameState
     WaitingForSpin,
     GumSelection,
     GameOver,
+    StageClearing,
     Victory
 }
 

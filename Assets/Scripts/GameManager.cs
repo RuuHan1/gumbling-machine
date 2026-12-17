@@ -1,9 +1,13 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    /// <summary>
+    /// Makinelerden gelen income u arttirmam lazim
+    /// </summary>
     private const int HandSize = 5;
 
     [Header("Setup")]
@@ -11,6 +15,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float _safetyDropPerBadEat = 0.25f;
     [SerializeField] private List<GumData> _startingPool = new List<GumData>();
     [SerializeField] private List<MachineData> _machines = new List<MachineData>();
+    [Header("Stage Clear Timing")]
+    [SerializeField] private float _coinRewardDelay = 0.35f;
+    [SerializeField] private float _machineCrushDelay = 0.50f;
 
     private readonly List<GumData> _masterPool = new List<GumData>();
     private readonly List<GumData> _activeMachinePool = new List<GumData>();
@@ -22,6 +29,8 @@ public class GameManager : MonoBehaviour
     private int _currentMachineIndex;
     private int _badGumsEatenThisStage;
     private bool _hasEatenThisSpin;
+
+    private Coroutine _stageClearCoroutine;
 
     public GameState State => _state;
     public int Wallet => _wallet;
@@ -43,12 +52,17 @@ public class GameManager : MonoBehaviour
 
     public void StartNewRun()
     {
+        if (_stageClearCoroutine != null)
+        {
+            StopCoroutine(_stageClearCoroutine);
+            _stageClearCoroutine = null;
+        }
         if (_machines.Count == 0 || _startingPool.Count == 0)
         {
             Debug.LogError("GameManager: Machines veya StartingPool boş.");
             return;
         }
-
+        GameSounds.PlayMusic(MusicType.MainTheme);
         _masterPool.Clear();
         _masterPool.AddRange(_startingPool);
 
@@ -84,6 +98,7 @@ public class GameManager : MonoBehaviour
 
         RefillActiveMachinePool();
         SetState(GameState.WaitingForSpin);
+        GameSounds.PlayMusic(MusicType.MainTheme);
         return true;
     }
 
@@ -97,12 +112,11 @@ public class GameManager : MonoBehaviour
 
         _wallet -= CurrentMachine.SpinCost;
         GameEvents.RaiseWalletChanged(_wallet);
-
         _hasEatenThisSpin = false;
         DrawHand();
-
         SetState(GameState.GumSelection);
         GameEvents.RaiseHandUpdated(_currentHand);
+        GameSounds.Play(SfxType.LeverPull);
         return true;
     }
 
@@ -176,19 +190,10 @@ public class GameManager : MonoBehaviour
 
         if (_currentScore >= CurrentMachine.TargetScore)
         {
-            _wallet += CurrentMachine.ClearReward;
-            GameEvents.RaiseWalletChanged(_wallet);
-            GameEvents.RaiseMachineCleared();
-            _currentMachineIndex++;
-            if (_currentMachineIndex >= _machines.Count)
-            {
-                SetState(GameState.Victory);
-            }
-            else
-            {
-                PrepareNextMachine();
-            }
+            if (_stageClearCoroutine != null)
+                StopCoroutine(_stageClearCoroutine);
 
+            _stageClearCoroutine = StartCoroutine(StageClearRoutine());
             return;
         }
 
@@ -292,4 +297,30 @@ public class GameManager : MonoBehaviour
         GameEvents.RaiseMasterPoolChanged(_masterPool);
         return true;
     }
+    private IEnumerator StageClearRoutine()
+    {
+        SetState(GameState.StageClearing);
+
+        if (_coinRewardDelay > 0f)
+            yield return new WaitForSeconds(_coinRewardDelay);
+
+        _wallet += CurrentMachine.ClearReward;
+        GameEvents.RaiseWalletChanged(_wallet);
+        GameSounds.Play(SfxType.CoinReward);
+
+        if (_machineCrushDelay > 0f)
+            yield return new WaitForSeconds(_machineCrushDelay);
+
+        GameSounds.Play(SfxType.MachineCrush);
+        GameEvents.RaiseMachineCleared();
+
+        _currentMachineIndex++;
+        _stageClearCoroutine = null;
+
+        if (_currentMachineIndex >= _machines.Count)
+            SetState(GameState.Victory);
+        else
+            PrepareNextMachine();
+    }
+
 }

@@ -18,7 +18,7 @@ public class MachineView : MonoBehaviour
     [Header("Timings")]
     [SerializeField] private float _totalFillDuration = 0.6f;
     [SerializeField] private float _crushDuration = 0.3f;
-
+    [SerializeField] private float _ballSpawnInterval = 0.06f;
     private readonly List<GameObject> _activeBalls = new List<GameObject>();
     private Vector3 _initialScale;
     private Vector3 _initialPosition;
@@ -86,12 +86,12 @@ public class MachineView : MonoBehaviour
         {
             Vector3 offset = new Vector3(Random.Range(-0.18f, 0.18f), 0f, 0f);
             GameObject ball = Instantiate(_ballPrefab, _ballSpawnPoint.position + offset, Quaternion.identity, transform);
-
+            GameSounds.PlayPitched(SfxType.BallDrop, UnityEngine.Random.Range(0.9f, 1.15f));
             if (ball.TryGetComponent(out SpriteRenderer sr))
                 sr.color = pool[i].GumColor;
 
             _activeBalls.Add(ball);
-            yield return new WaitForSeconds(0.035f);
+            yield return new WaitForSeconds(_ballSpawnInterval);
         }
         _spawnRoutine = null;
     }
@@ -155,7 +155,7 @@ public class MachineView : MonoBehaviour
     {
         float elapsed = 0f;
         Vector3 crushedScale = new Vector3(_initialScale.x * 1.45f, _initialScale.y * 0.15f, _initialScale.z);
-
+        GameSounds.Play(SfxType.MachineCrush);
         while (elapsed < _crushDuration)
         {
             elapsed += Time.deltaTime;

@@ -112,7 +112,7 @@ public class ShopManager : MonoBehaviour
         _gameManager.SpendCoins(offer.Price);
         _gameManager.AddGumToMasterPool(offer.Gum);
         offer.IsSold = true;
-
+        GameSounds.Play(SfxType.ShopBuy);
         OnShopUpdated?.Invoke();
         return true;
     }
@@ -129,7 +129,7 @@ public class ShopManager : MonoBehaviour
         _gameManager.SpendCoins(cost);
         _rerollsUsedThisStage++;
         GenerateOffers();
-
+        GameSounds.Play(SfxType.ShopReroll);
         OnShopUpdated?.Invoke();
         return true;
     }
@@ -145,7 +145,7 @@ public class ShopManager : MonoBehaviour
 
         _gameManager.SpendCoins(cost);
         _removalsUsedThisStage++;
-
+        GameSounds.Play(SfxType.ShopRemove);
         OnShopUpdated?.Invoke();
         return true;
     }
