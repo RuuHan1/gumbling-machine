@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c55f2c3986912f24d9472ad5e3a4c8eb, type: 3}
-  m_Name: Iron Jaw
+  m_Name: SourPress
   m_EditorClassIdentifier: 
-  _machineName: Iron Jaw
-  _ruleDescription: You can not eat the gums
-  _targetScore: 3200
-  _spinCost: 120
-  _clearReward: 600
-  _failedEatCoinPenalty: 100
-  _rule: 2
-  _machineSprite: {fileID: -3379492403191271098, guid: 4b11d9e678c495c4f94cdc6c820fb23f, type: 3}
+  _machineName: Sour Press
+  _ruleDescription: Bad effects doubled
+  _targetScore: 2000
+  _spinCost: 100
+  _clearReward: 1400
+  _failedEatCoinPenalty: 140
+  _rule: 1
+  _machineSprite: {fileID: 8991974631353176543, guid: 0fb9f913e7cd1604e92d827e42e5ffdb, type: 3}
+  _bodySprite: {fileID: -753472259662537443, guid: 7c6ed40a4ba088d4d8013c2b229d2418, type: 3}

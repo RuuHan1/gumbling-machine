@@ -6,7 +6,8 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     /// <summary>
-    /// Makinelerden gelen income u arttirmam lazim
+    /// Makinelerden gelen income u azaltmam gerekiyor.
+    /// ceza tetiklendigi zaman ses ekleyecegim
     /// </summary>
     private const int HandSize = 5;
 
@@ -18,11 +19,14 @@ public class GameManager : MonoBehaviour
     [Header("Stage Clear Timing")]
     [SerializeField] private float _coinRewardDelay = 0.35f;
     [SerializeField] private float _machineCrushDelay = 0.50f;
-
+    [SerializeField] private float _clearSequenceDuration = 1.45f; // Kutu inis + cekic + kirilma + kutu cikis toplami 30+1.4+35+40
     private readonly List<GumData> _masterPool = new List<GumData>();
     private readonly List<GumData> _activeMachinePool = new List<GumData>();
     private readonly List<GumData> _currentHand = new List<GumData>();
-
+    [Header("Rule Parameters")]
+    [SerializeField] private int _risingSpinCostStep = 20;
+    [SerializeField] private GumData _contaminantGum;      // ContaminatedPool'un ekleyecegi kotu sakiz asset'i
+    [SerializeField] private int _contaminantCount = 2;
     private GameState _state;
     private int _wallet;
     private int _currentScore;
@@ -31,7 +35,7 @@ public class GameManager : MonoBehaviour
     private bool _hasEatenThisSpin;
 
     private Coroutine _stageClearCoroutine;
-
+    private int _spinsThisStage;
     public GameState State => _state;
     public int Wallet => _wallet;
     public int CurrentScore => _currentScore;
@@ -42,8 +46,17 @@ public class GameManager : MonoBehaviour
     public IReadOnlyList<GumData> ActiveMachinePool => _activeMachinePool;
     public IReadOnlyList<GumData> CurrentHand => _currentHand;
     public IReadOnlyList<MachineData> Machines => _machines;
-
+    public int CurrentHandSize =>
+    CurrentMachine != null && CurrentMachine.Rule == MachineRule.DrawFour ? 4 : 5;
+    public int CurrentSpinCost =>
+    CurrentMachine == null
+        ? 0
+        : CurrentMachine.SpinCost +
+          (CurrentMachine.Rule == MachineRule.RisingSpinCost ? _spinsThisStage * _risingSpinCostStep : 0);
     public float CurrentBadGumSafetyChance => Mathf.Clamp01(1f - (_badGumsEatenThisStage * _safetyDropPerBadEat));
+    public bool CanConfirmHand =>
+    _state == GameState.GumSelection &&
+    (CurrentMachine == null || CurrentMachine.Rule != MachineRule.MustEat || _hasEatenThisSpin);
 
     private void Start()
     {
@@ -74,10 +87,12 @@ public class GameManager : MonoBehaviour
 
     private void PrepareNextMachine()
     {
+        _spinsThisStage = 0;
         _currentScore = 0;
         _badGumsEatenThisStage = 0;
         _currentHand.Clear();
         _activeMachinePool.Clear();
+        _hasEatenThisSpin = false;
 
         SetState(GameState.BetweenStages);
         GameEvents.RaiseWalletChanged(_wallet);
@@ -95,7 +110,11 @@ public class GameManager : MonoBehaviour
             SetState(GameState.GameOver);
             return false;
         }
-
+        if (CurrentMachine.Rule == MachineRule.ContaminatedPool && _contaminantGum != null)
+        {
+            for (int i = 0; i < _contaminantCount; i++)
+                _activeMachinePool.Add(_contaminantGum);
+        }
         RefillActiveMachinePool();
         SetState(GameState.WaitingForSpin);
         GameSounds.PlayMusic(MusicType.MainTheme);
@@ -104,13 +123,15 @@ public class GameManager : MonoBehaviour
 
     public bool Spin()
     {
+        int cost = CurrentSpinCost;
         if (_state != GameState.WaitingForSpin || CurrentMachine == null)
             return false;
 
-        if (_wallet < CurrentMachine.SpinCost)
+        if (_wallet < cost)
             return false;
 
-        _wallet -= CurrentMachine.SpinCost;
+        _wallet -= cost;
+        _spinsThisStage++;
         GameEvents.RaiseWalletChanged(_wallet);
         _hasEatenThisSpin = false;
         DrawHand();
@@ -138,6 +159,7 @@ public class GameManager : MonoBehaviour
 
         if (!gum.IsNegative)
         {
+            //buraya ceza sesi eklemeliyim
             _currentHand[handIndex] = null;
 
             int maxAllowed = Mathf.Max(0, CurrentMachine.SpinCost - 1);
@@ -179,7 +201,7 @@ public class GameManager : MonoBehaviour
 
     public void ConfirmHand()
     {
-        if (_state != GameState.GumSelection)
+        if (!CanConfirmHand)
             return;
 
         int gainedScore = CalculateCurrentHandScore();
@@ -197,7 +219,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        if (_wallet < CurrentMachine.SpinCost)
+        if (_wallet < CurrentSpinCost)
         {
             SetState(GameState.GameOver);
             return;
@@ -245,7 +267,7 @@ public class GameManager : MonoBehaviour
     {
         _currentHand.Clear();
 
-        for (int i = 0; i < HandSize; i++)
+        for (int i = 0; i < CurrentHandSize; i++)
         {
             if (_activeMachinePool.Count == 0)
                 RefillActiveMachinePool();
@@ -311,8 +333,11 @@ public class GameManager : MonoBehaviour
         if (_machineCrushDelay > 0f)
             yield return new WaitForSeconds(_machineCrushDelay);
 
-        GameSounds.Play(SfxType.MachineCrush);
+        // Eski GameSounds.Play(SfxType.MachineCrush) buradan kalkti; darbe aninda calacak.
         GameEvents.RaiseMachineCleared();
+
+        if (_clearSequenceDuration > 0f)
+            yield return new WaitForSeconds(_clearSequenceDuration);
 
         _currentMachineIndex++;
         _stageClearCoroutine = null;

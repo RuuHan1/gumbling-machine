@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c55f2c3986912f24d9472ad5e3a4c8eb, type: 3}
-  m_Name: Golden Vault
+  m_Name: Rusty Hopper
   m_EditorClassIdentifier: 
-  _machineName: Golden Vault
-  _ruleDescription: Doubles the negative effects
-  _targetScore: 1800
-  _spinCost: 160
+  _machineName: Rusty Hopper
+  _ruleDescription: Starts at 50% safety
+  _targetScore: 1700
+  _spinCost: 80
   _clearReward: 1000
-  _failedEatCoinPenalty: 120
-  _rule: 1
-  _machineSprite: {fileID: -300513144546547214, guid: 71031559fb8dd4144be00397c50910f8, type: 3}
+  _failedEatCoinPenalty: 100
+  _rule: 6
+  _machineSprite: {fileID: 2159403063350537886, guid: 76562b3de0598fa4db22b5df82b2bf9c, type: 3}
+  _bodySprite: {fileID: 2083149371560040626, guid: 5005287b700139f4582f5149644c82c9, type: 3}

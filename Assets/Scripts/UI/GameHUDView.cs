@@ -161,7 +161,7 @@ public class GameHUDView : MonoBehaviour
         _rewardText.text = $"+{CurrencySymbol}{machine.ClearReward}";
 
         if (_spinButtonText != null)
-            _spinButtonText.text = $"{CurrencySymbol}{machine.SpinCost}";
+            _spinButtonText.text = $"{CurrencySymbol}{_gameManager.CurrentSpinCost}";
 
         SetEstimatedScore(0);
 
@@ -200,7 +200,7 @@ public class GameHUDView : MonoBehaviour
         }
 
         if (_gameManager.CurrentMachine != null && _gameManager.State == GameState.WaitingForSpin)
-            _spinButton.interactable = wallet >= _gameManager.CurrentMachine.SpinCost;
+            _spinButton.interactable = wallet >= _gameManager.CurrentSpinCost;
     }
 
     private void HandleScoreChanged(int current, int target)
@@ -255,11 +255,12 @@ public class GameHUDView : MonoBehaviour
                 _mainActionButton.interactable = false;
                 _mainActionButtonText.text = "SPIN";
                 _spinButton.interactable = _gameManager.CurrentMachine != null &&
-                                           _gameManager.Wallet >= _gameManager.CurrentMachine.SpinCost;
+                                           _gameManager.Wallet >= _gameManager.CurrentSpinCost;
                 SetEstimatedScore(0);
                 break;
 
             case GameState.GumSelection:
+                RefreshConfirmButton();
                 _mainActionButton.gameObject.SetActive(true);
                 _mainActionButton.interactable = !_isRevealingHand;
                 _mainActionButtonText.text = "CONFIRM";
@@ -307,7 +308,7 @@ public class GameHUDView : MonoBehaviour
             _revealCoroutine = StartCoroutine(RevealHandRoutine(hand));
             return;
         }
-
+        RefreshConfirmButton();
         BindHandImmediate(hand);
     }
 
@@ -320,7 +321,7 @@ public class GameHUDView : MonoBehaviour
         for (int i = 0; i < _handSlots.Length; i++)
         {
             if (i < hand.Count && hand[i] != null)
-                _handSlots[i].Bind(i, hand[i], canEat, safety, machine.SpinCost, HandleGumSlotClick);
+                _handSlots[i].Bind(i, hand[i], canEat, safety, _gameManager.CurrentSpinCost, HandleGumSlotClick);
             else
                 _handSlots[i].Hide();
         }
@@ -360,7 +361,7 @@ public class GameHUDView : MonoBehaviour
                 continue;
             }
 
-            _handSlots[i].Bind(i, gum, canEat, safety, machine.SpinCost, HandleGumSlotClick);
+            _handSlots[i].Bind(i, gum, canEat, safety, _gameManager.CurrentSpinCost, HandleGumSlotClick);
             _handSlots[i].PlayRevealPop();
 
             if (!gum.IsNegative)
@@ -523,5 +524,15 @@ public class GameHUDView : MonoBehaviour
             }
             routine = null;
         }
+    }
+    private void RefreshConfirmButton()
+    {
+        if (_gameManager.State != GameState.GumSelection)
+            return;
+
+        bool canConfirm = _gameManager.CanConfirmHand;
+        _mainActionButton.interactable = canConfirm;
+        if (_feedbackText != null)
+            _feedbackText.text = canConfirm ? "CONFIRM" : "EAT 1";
     }
 }

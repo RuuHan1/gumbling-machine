@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c55f2c3986912f24d9472ad5e3a4c8eb, type: 3}
+  m_Name: JackpotVault
+  m_EditorClassIdentifier: 
+  _machineName: JackpotVault
+  _ruleDescription: Draws 4 gums only
+  _targetScore: 5000
+  _spinCost: 170
+  _clearReward: 5000
+  _failedEatCoinPenalty: 220
+  _rule: 3
+  _machineSprite: {fileID: -7364731309825194444, guid: 2a874709c88e91b40aea684538ee7321, type: 3}
+  _bodySprite: {fileID: 2632359394282219700, guid: 363553060020dbf4289965b00be59910, type: 3}

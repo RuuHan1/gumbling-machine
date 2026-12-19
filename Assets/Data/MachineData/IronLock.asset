@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c55f2c3986912f24d9472ad5e3a4c8eb, type: 3}
+  m_Name: IronLock
+  m_EditorClassIdentifier: 
+  _machineName: Iron Lock
+  _ruleDescription: Eating disabled
+  _targetScore: 3500
+  _spinCost: 160
+  _clearReward: 2300
+  _failedEatCoinPenalty: 210
+  _rule: 2
+  _machineSprite: {fileID: -6645448074999618012, guid: 7ccf67a7561cd8f42858c27b2cef73ac, type: 3}
+  _bodySprite: {fileID: 8642934688263886126, guid: f6d1cf21e5e20f44c8a2acb1a2cb91fc, type: 3}

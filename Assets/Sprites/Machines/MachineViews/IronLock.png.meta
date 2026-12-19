@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9d2f6a7546a6eb940b3e5e90d09915ec
+guid: f6d1cf21e5e20f44c8a2acb1a2cb91fc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8213186972641247425
-    second: machine4_0
+      213: 8642934688263886126
+    second: IronLock_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: machine4_0
+      name: IronLock_0
       rect:
         serializedVersion: 2
-        x: 253
-        y: 71
-        width: 150
-        height: 222
+        x: 0
+        y: 0
+        width: 130
+        height: 106
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1c0c52a490a1bf170800000000000000
-      internalID: 8213186972641247425
+      spriteID: e25ded68e4fd1f770800000000000000
+      internalID: 8642934688263886126
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      machine4_0: 8213186972641247425
+      IronLock_0: 8642934688263886126
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

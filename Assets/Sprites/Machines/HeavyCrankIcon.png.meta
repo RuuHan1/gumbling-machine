@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 71031559fb8dd4144be00397c50910f8
+guid: 2eb0b87eb61ac6f40bc7f283b21acd80
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -300513144546547214
-    second: machine1_0
+      213: -3948153974930032781
+    second: HeavyCrankIcon_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: machine1_0
+      name: HeavyCrankIcon_0
       rect:
         serializedVersion: 2
         x: 253
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f9a7f023ec54dbf0800000000000000
-      internalID: -300513144546547214
+      spriteID: 377bfb5c0e65539c0800000000000000
+      internalID: -3948153974930032781
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      machine1_0: -300513144546547214
+      HeavyCrankIcon_0: -3948153974930032781
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

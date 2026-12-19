@@ -50,8 +50,8 @@ public class ShopManager : MonoBehaviour
     public bool IsShopOpen => _gameManager != null && _gameManager.State == GameState.BetweenStages;
 
     public int SpinReserve =>
-        _gameManager != null && _gameManager.CurrentMachine != null
-            ? _gameManager.CurrentMachine.SpinCost
+        _gameManager != null && _gameManager.CurrentSpinCost != null
+            ? _gameManager.CurrentSpinCost
             : 0;
 
     public int SpendableCoins =>

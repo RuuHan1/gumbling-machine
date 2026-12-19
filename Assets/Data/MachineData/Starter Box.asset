@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Starter Box
   m_EditorClassIdentifier: 
   _machineName: Starter Box
-  _ruleDescription: None
+  _ruleDescription: Standard
   _targetScore: 500
-  _spinCost: 80
-  _clearReward: 280
-  _failedEatCoinPenalty: 40
+  _spinCost: 50
+  _clearReward: 350
+  _failedEatCoinPenalty: 30
   _rule: 0
-  _machineSprite: {fileID: -300513144546547214, guid: 71031559fb8dd4144be00397c50910f8, type: 3}
+  _machineSprite: {fileID: -944962727874711599, guid: 9c1dc55f0fd60e34dae955559d827c94, type: 3}
+  _bodySprite: {fileID: 8276924395822373662, guid: d8cce12550820e84583f5ab8ec2a68a4, type: 3}

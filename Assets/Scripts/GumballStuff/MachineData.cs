@@ -4,9 +4,13 @@ public enum MachineRule
 {
     None,
     DoubleNegativeEffect,
-    NoEating
+    NoEating,
+    DrawFour,
+    MustEat,
+    RisingSpinCost,
+    HalfStartingSafety,
+    ContaminatedPool
 }
-
 [CreateAssetMenu(fileName = "NewMachine", menuName = "GumballGambler/Machine Data")]
 public class MachineData : ScriptableObject
 {
@@ -17,8 +21,11 @@ public class MachineData : ScriptableObject
     [SerializeField] private int _clearReward = 250;
     [SerializeField] private int _failedEatCoinPenalty = 50;
     [SerializeField] private MachineRule _rule = MachineRule.None;
-    [SerializeField] private Sprite _machineSprite;
+    [Header("Visuals")]
+    [SerializeField] private Sprite _machineSprite; // Upcoming kart ikonu (tam makine)
+    [SerializeField] private Sprite _bodySprite;
     public Sprite MachineSprite => _machineSprite;
+    public Sprite BodySprite => _bodySprite;
     public string MachineName => _machineName;
     public string RuleDescription => _ruleDescription;
     public int TargetScore => _targetScore;
@@ -35,6 +42,11 @@ public class MachineData : ScriptableObject
         {
             MachineRule.DoubleNegativeEffect => "Bad Gums 2x",
             MachineRule.NoEating => "No Eating",
+            MachineRule.DrawFour => "Pull 4 Gums",
+            MachineRule.MustEat => "Must Eat 1 Gum",
+            MachineRule.RisingSpinCost => "Spin +$20 Each",
+            MachineRule.HalfStartingSafety => "Safety Starts 50%",
+            MachineRule.ContaminatedPool => "+2 Bad Gums",
             _ => "Standard"
         };
     }

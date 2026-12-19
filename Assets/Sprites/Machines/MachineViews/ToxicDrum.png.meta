@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 47eb63c635471704eb2b48952768b5b9
+guid: 5005287b700139f4582f5149644c82c9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1316991581016693907
-    second: machine3_0
+      213: 2083149371560040626
+    second: ToxicDrum_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: machine3_0
+      name: ToxicDrum_0
       rect:
         serializedVersion: 2
-        x: 253
-        y: 71
-        width: 150
-        height: 222
+        x: 0
+        y: 0
+        width: 130
+        height: 106
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 39c1eae7dd4e64210800000000000000
-      internalID: 1316991581016693907
+      spriteID: 2b81ae10155d8ec10800000000000000
+      internalID: 2083149371560040626
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      machine3_0: 1316991581016693907
+      ToxicDrum_0: 2083149371560040626
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
