@@ -15,8 +15,8 @@ MonoBehaviour:
   _machineName: Starter Box
   _ruleDescription: Standard
   _targetScore: 500
-  _spinCost: 50
-  _clearReward: 350
+  _spinCost: 60
+  _clearReward: 280
   _failedEatCoinPenalty: 30
   _rule: 0
   _machineSprite: {fileID: -944962727874711599, guid: 9c1dc55f0fd60e34dae955559d827c94, type: 3}

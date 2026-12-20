@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _machineName: Rusty Hopper
   _ruleDescription: Starts at 50% safety
-  _targetScore: 1700
-  _spinCost: 80
-  _clearReward: 1000
-  _failedEatCoinPenalty: 100
+  _targetScore: 1800
+  _spinCost: 140
+  _clearReward: 700
+  _failedEatCoinPenalty: 110
   _rule: 6
-  _machineSprite: {fileID: 2159403063350537886, guid: 76562b3de0598fa4db22b5df82b2bf9c, type: 3}
-  _bodySprite: {fileID: 2083149371560040626, guid: 5005287b700139f4582f5149644c82c9, type: 3}
+  _machineSprite: {fileID: -1065380586363344046, guid: db975e98dda0c0f4a8e0926329ec7635, type: 3}
+  _bodySprite: {fileID: -8369144698679772917, guid: 55bc22f2595fe244aabd373651333dd0, type: 3}

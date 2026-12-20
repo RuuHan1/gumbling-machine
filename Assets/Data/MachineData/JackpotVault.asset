@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _machineName: JackpotVault
   _ruleDescription: Draws 4 gums only
-  _targetScore: 5000
-  _spinCost: 170
+  _targetScore: 10000
+  _spinCost: 250
   _clearReward: 5000
-  _failedEatCoinPenalty: 220
+  _failedEatCoinPenalty: 230
   _rule: 3
   _machineSprite: {fileID: -7364731309825194444, guid: 2a874709c88e91b40aea684538ee7321, type: 3}
   _bodySprite: {fileID: 2632359394282219700, guid: 363553060020dbf4289965b00be59910, type: 3}

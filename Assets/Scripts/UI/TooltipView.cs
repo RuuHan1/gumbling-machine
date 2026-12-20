@@ -45,7 +45,14 @@ public class TooltipView : MonoBehaviour
             _lastTitle = title;
             _lastBody = body;
             _titleText.text = title;
-            _bodyText.text = body;
+
+            bool hasBody = !string.IsNullOrEmpty(body);
+            if (_bodyText != null)
+            {
+                _bodyText.gameObject.SetActive(hasBody);
+                _bodyText.text = body;
+            }
+
             LayoutRebuilder.ForceRebuildLayoutImmediate(_panelRect);
         }
 
@@ -78,5 +85,38 @@ public class TooltipView : MonoBehaviour
         targetPos.y = Mathf.Clamp(targetPos.y, minY, maxY);
 
         _panelRect.anchoredPosition = targetPos;
+    }
+    public void ShowSimple(string content)
+    {
+        if (string.IsNullOrEmpty(content))
+            return;
+
+        string title = content;
+        string body = string.Empty;
+
+        int sepIndex = content.IndexOf('|');
+        if (sepIndex >= 0)
+        {
+            title = content.Substring(0, sepIndex).Trim();
+            body = content.Substring(sepIndex + 1).Trim();
+        }
+
+        HandleTooltipShown(title, body, GetPointerPosition());
+    }
+
+    public void Hide()
+    {
+        HandleTooltipHidden();
+    }
+
+    private static Vector2 GetPointerPosition()
+    {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+    return UnityEngine.InputSystem.Mouse.current != null
+        ? UnityEngine.InputSystem.Mouse.current.position.ReadValue()
+        : Vector2.zero;
+#else
+        return Input.mousePosition;
+#endif
     }
 }

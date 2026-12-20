@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _machineName: Toxic Drum
   _ruleDescription: +2 bad gums added
-  _targetScore: 1200
-  _spinCost: 70
-  _clearReward: 700
+  _targetScore: 1300
+  _spinCost: 100
+  _clearReward: 580
   _failedEatCoinPenalty: 80
   _rule: 7
   _machineSprite: {fileID: 2159403063350537886, guid: 76562b3de0598fa4db22b5df82b2bf9c, type: 3}

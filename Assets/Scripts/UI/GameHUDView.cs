@@ -272,7 +272,7 @@ public class GameHUDView : MonoBehaviour
                 _spinButton.interactable = false;
                 SetEstimatedScore(0);
                 if (_feedbackText != null)
-                    _feedbackText.text = "GAME OVER: Out of coins.";
+                    _feedbackText.text = "Game Over.\nClick Restart for another try.";
                 break;
 
             case GameState.Victory:
@@ -280,7 +280,7 @@ public class GameHUDView : MonoBehaviour
                 _spinButton.interactable = false;
                 SetEstimatedScore(0);
                 if (_feedbackText != null)
-                    _feedbackText.text = "VICTORY: All machines beaten!";
+                    _feedbackText.text = "All machines beaten!";
                 break;
             case GameState.StageClearing:
                 _mainActionButton.interactable = false;

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _machineName: Sour Press
   _ruleDescription: Bad effects doubled
-  _targetScore: 2000
-  _spinCost: 100
-  _clearReward: 1400
+  _targetScore: 2400
+  _spinCost: 160
+  _clearReward: 820
   _failedEatCoinPenalty: 140
   _rule: 1
   _machineSprite: {fileID: 8991974631353176543, guid: 0fb9f913e7cd1604e92d827e42e5ffdb, type: 3}

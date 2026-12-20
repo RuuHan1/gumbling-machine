@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _machineName: HungryMaw
   _ruleDescription: Must eat 1 per spin
-  _targetScore: 2500
-  _spinCost: 150
-  _clearReward: 2000
+  _targetScore: 3200
+  _spinCost: 200
+  _clearReward: 1100
   _failedEatCoinPenalty: 200
-  _rule: 4
+  _rule: 5
   _machineSprite: {fileID: 1401243136742996586, guid: e372e4bdf9715ae46a402693f28d5eb0, type: 3}
   _bodySprite: {fileID: 1380682728757996619, guid: ea5d87d3328a56d43ae4ebea7ef6a397, type: 3}

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _machineName: Iron Lock
   _ruleDescription: Eating disabled
-  _targetScore: 3500
-  _spinCost: 160
-  _clearReward: 2300
+  _targetScore: 4500
+  _spinCost: 220
+  _clearReward: 1600
   _failedEatCoinPenalty: 210
   _rule: 2
   _machineSprite: {fileID: -6645448074999618012, guid: 7ccf67a7561cd8f42858c27b2cef73ac, type: 3}

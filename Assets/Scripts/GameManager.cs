@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Makinelerden gelen income u azaltmam gerekiyor.
     /// ceza tetiklendigi zaman ses ekleyecegim
+    /// marketteki tekliflerin iconlarinin alphasi degismesi lazim
     /// </summary>
     private const int HandSize = 5;
 
@@ -53,7 +54,16 @@ public class GameManager : MonoBehaviour
         ? 0
         : CurrentMachine.SpinCost +
           (CurrentMachine.Rule == MachineRule.RisingSpinCost ? _spinsThisStage * _risingSpinCostStep : 0);
-    public float CurrentBadGumSafetyChance => Mathf.Clamp01(1f - (_badGumsEatenThisStage * _safetyDropPerBadEat));
+    public float CurrentBadGumSafetyChance
+    {
+        get
+        {
+            float baseSafety = (CurrentMachine != null && CurrentMachine.Rule == MachineRule.HalfStartingSafety)
+                ? 0.5f
+                : 1f;
+            return Mathf.Clamp01(baseSafety - (_badGumsEatenThisStage * _safetyDropPerBadEat));
+        }
+    }
     public bool CanConfirmHand =>
     _state == GameState.GumSelection &&
     (CurrentMachine == null || CurrentMachine.Rule != MachineRule.MustEat || _hasEatenThisSpin);
@@ -110,11 +120,6 @@ public class GameManager : MonoBehaviour
             SetState(GameState.GameOver);
             return false;
         }
-        if (CurrentMachine.Rule == MachineRule.ContaminatedPool && _contaminantGum != null)
-        {
-            for (int i = 0; i < _contaminantCount; i++)
-                _activeMachinePool.Add(_contaminantGum);
-        }
         RefillActiveMachinePool();
         SetState(GameState.WaitingForSpin);
         GameSounds.PlayMusic(MusicType.MainTheme);
@@ -159,7 +164,6 @@ public class GameManager : MonoBehaviour
 
         if (!gum.IsNegative)
         {
-            //buraya ceza sesi eklemeliyim
             _currentHand[handIndex] = null;
 
             int maxAllowed = Mathf.Max(0, CurrentMachine.SpinCost - 1);
@@ -189,6 +193,7 @@ public class GameManager : MonoBehaviour
         {
             int penalty = Mathf.Min(_wallet, CurrentMachine.FailedEatCoinPenalty);
             _wallet -= penalty;
+            //buraya ceza sesi eklemeliyim
 
             // Ağır ceza: para gider ve kötü sakız elde kalarak puana etki eder.
             GameEvents.RaiseWalletChanged(_wallet);
@@ -282,6 +287,12 @@ public class GameManager : MonoBehaviour
     {
         _activeMachinePool.Clear();
         _activeMachinePool.AddRange(_masterPool);
+        if (CurrentMachine.Rule == MachineRule.ContaminatedPool && _contaminantGum != null)
+        {
+            for (int i = 0; i < _contaminantCount; i++)
+                _activeMachinePool.Add(_contaminantGum);
+            Debug.Log("ContaminatedPool: " + _contaminantCount + " adet " + _contaminantGum.name + " eklendi.");
+        }
         GameEvents.RaiseMachineFilled(_activeMachinePool);
     }
 

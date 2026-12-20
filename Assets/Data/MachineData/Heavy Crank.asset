@@ -15,9 +15,9 @@ MonoBehaviour:
   _machineName: Heavy Crank
   _ruleDescription: Spin +$20 each pull
   _targetScore: 800
-  _spinCost: 40
-  _clearReward: 450
+  _spinCost: 50
+  _clearReward: 400
   _failedEatCoinPenalty: 60
-  _rule: 5
+  _rule: 4
   _machineSprite: {fileID: -3948153974930032781, guid: 2eb0b87eb61ac6f40bc7f283b21acd80, type: 3}
   _bodySprite: {fileID: -6037686076497668475, guid: d73f2b49d170b1841acd43a462bd8bbe, type: 3}

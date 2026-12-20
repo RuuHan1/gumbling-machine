@@ -20,7 +20,7 @@ public class ShopOfferCardUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] private Color _affordablePriceColor = Color.white;
     [SerializeField] private Color _unaffordablePriceColor = new Color(0.95f, 0.38f, 0.35f);
     [SerializeField] private Color _soldColor = new Color(0.6f, 0.6f, 0.6f);
-
+    [SerializeField] private float _soldIconAlpha = 0.4f;
     private int _offerIndex;
     private Action<int> _onBuyClicked;
     private string _tooltipTitle;
@@ -55,6 +55,8 @@ public class ShopOfferCardUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
         _effectText.text = gum.GetEffectLabel();
         _effectText.color = gum.IsNegative ? _negativeColor : _positiveColor;
 
+        Color iconColor = _iconImage.color;
+        iconColor.a = 1f;
         if (_iconImage != null)
         {
             // GumData icinde sprite alani varsa burada ata:
@@ -64,9 +66,13 @@ public class ShopOfferCardUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         if (offer.IsSold)
         {
+            iconColor.a = _soldIconAlpha;
+            _iconImage.color = iconColor;
+
             _buyButton.interactable = false;
             _priceText.text = "SOLD";
             _priceText.color = _soldColor;
+
             _hasTooltip = false;
             return;
         }
