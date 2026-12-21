@@ -167,8 +167,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -226,6 +226,7 @@ GameObject:
   - component: {fileID: 6832330013061850899}
   - component: {fileID: 6903320203689482582}
   - component: {fileID: 7235689049784459349}
+  - component: {fileID: 5708133367038552276}
   m_Layer: 0
   m_Name: ShopPoolItemPrefab
   m_TagString: Untagged
@@ -400,6 +401,19 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &5708133367038552276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4770618412420032242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8b23fc0fc6416a42a6dfea798708d4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _deniedSfx: 19
 --- !u!1 &5037663610781443447
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,8 +506,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

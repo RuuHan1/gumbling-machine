@@ -21,6 +21,7 @@ public enum SfxType
     BadGumReveal,
     TrayDispense,
     CoinReward,
+    ButtonDenied,
     COUNT
 }
 

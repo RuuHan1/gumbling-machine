@@ -173,8 +173,8 @@ public class GameManager : MonoBehaviour
 
             _wallet += reward;
             GameEvents.RaiseWalletChanged(_wallet);
-            GameEvents.RaiseGumEaten(gum, true, reward);
             GameEvents.RaiseHandUpdated(_currentHand);
+            GameEvents.RaiseGumEaten(gum, true, reward);
             return true;
         }
 
@@ -186,19 +186,19 @@ public class GameManager : MonoBehaviour
         if (isSafe)
         {
             _currentHand[handIndex] = null;
-            GameEvents.RaiseGumEaten(gum, true, 0);
             GameEvents.RaiseHandUpdated(_currentHand);
+            GameEvents.RaiseGumEaten(gum, true, 0);
         }
         else
         {
             int penalty = Mathf.Min(_wallet, CurrentMachine.FailedEatCoinPenalty);
             _wallet -= penalty;
             //buraya ceza sesi eklemeliyim
-
+            GameSounds.Play(SfxType.EatBadPenalty);
             // Ağır ceza: para gider ve kötü sakız elde kalarak puana etki eder.
             GameEvents.RaiseWalletChanged(_wallet);
-            GameEvents.RaiseGumEaten(gum, false, -penalty);
             GameEvents.RaiseHandUpdated(_currentHand);
+            GameEvents.RaiseGumEaten(gum, false, -penalty);
         }
 
         return true;

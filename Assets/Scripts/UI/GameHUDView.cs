@@ -65,7 +65,7 @@ public class GameHUDView : MonoBehaviour
     private Coroutine _revealCoroutine;
     private bool _isRevealingHand;
     private bool _hasRevealedCurrentSpin;
-
+    private Color _feedbackBaseColor;
     private void Awake()
     {
         ApplyCounterSpacing();
@@ -75,6 +75,8 @@ public class GameHUDView : MonoBehaviour
 
         if (_currentScoreText != null)
             _scoreBaseColor = _currentScoreText.color;
+        if (_feedbackText != null)
+            _feedbackBaseColor = _feedbackText.color;
     }
 
     private void OnValidate()
@@ -240,6 +242,8 @@ public class GameHUDView : MonoBehaviour
 
     private void HandleStateChanged(GameState state)
     {
+        if (_feedbackText != null)
+            _feedbackText.color = _feedbackBaseColor;
         switch (state)
         {
             case GameState.BetweenStages:
@@ -392,17 +396,35 @@ public class GameHUDView : MonoBehaviour
 
     private void HandleGumEaten(GumData gum, bool isSafe, int coinDelta)
     {
-        if (_feedbackText != null)
+        if (_feedbackText == null || gum == null) {
+            
+            Debug.LogWarning("Feedback text or gum data is null in HandleGumEaten.");
+            return; }
+
+        Debug.Log("Gum eaten");
+        if (!gum.IsNegative)
         {
-            if (isSafe)
-                _feedbackText.text = coinDelta > 0
-                    ? $"Ate {gum.GumName}: +{CurrencySymbol}{coinDelta}"
-                    : $"Safely ate {gum.GumName}.";
-            else
-                _feedbackText.text = $"PENALTY: -{CurrencySymbol}{Mathf.Abs(coinDelta)} & {gum.GumName} stays!";
+            _feedbackText.text = coinDelta > 0
+                ? $"You gained {CurrencySymbol}{coinDelta}!"
+                : "Ate gum. No coins.";
+            _feedbackText.color = _gainFlashColor;
+            Debug.Log("positive");
+            return;
         }
 
-        RefreshSafetyText();
+        if (isSafe)
+        {
+            _feedbackText.text = "Bad gum removed safely!";
+            _feedbackText.color = _gainFlashColor;
+            Debug.Log("safe");
+            return;
+        }
+
+        int lost = Mathf.Abs(coinDelta);
+        _feedbackText.text = lost > 0
+            ? $"Penalty! Lost {CurrencySymbol}{lost}!"
+            : "Penalty! Gum stayed in hand!";
+        _feedbackText.color = _spendFlashColor;
     }
 
     private void HandleHandScored(int gainedScore)
@@ -535,4 +557,5 @@ public class GameHUDView : MonoBehaviour
         if (_feedbackText != null)
             _feedbackText.text = canConfirm ? "CONFIRM" : "EAT 1";
     }
+
 }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9777d3fe78b9a2144a01d52160168799
+guid: f57fb1be311977d4384247cd00f79528
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Bitcount Grid Single
+  - Press Start 2P
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
